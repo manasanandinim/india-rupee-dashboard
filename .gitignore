@@ -20,3 +20,9 @@ __pycache__/
 .claude/
 .vscode/
 .idea/
+
+# Coursework submission (private, not part of the public repo)
+submission/
+screenshots/
+*.docx
+~$*.docx

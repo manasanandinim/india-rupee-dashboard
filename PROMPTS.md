@@ -93,6 +93,24 @@ DEPLOY
 Then give me step-by-step instructions to deploy the app on Streamlit Community Cloud from this repo, and confirm that the live app will show new data each time the workflow commits.
 ```
 
+### Short replies during the GitHub setup (2026-11-30)
+
+While installing and logging in to the GitHub CLI, I also sent these short replies, word for word:
+
+```
+y
+```
+
+```
+done!
+```
+
+```
+done
+```
+
+(The terminal commands `brew install gh` and `gh auth login ...` were typed into the terminal, not sent as prompts.)
+
 ## Prompt 4 (2026-11-30)
 
 ```
@@ -146,4 +164,23 @@ Yes, switch FX reserves to TRGNV, the IMF series that values gold the way RBI do
 - Look briefly for RBI's own documentation of how it values gold for reserves reporting. If you find it, cite it. If not, keep the "about 90%" wording and mark the reason as unconfirmed.
 - Re-run fetch_data.py, confirm the dashboard now shows about US$ 737.8 bn for September 2026, and finish the reserves row in VERIFICATION.md (keep the breakdown table there, since it documents why we switched).
 - Commit and push, trigger the GitHub Actions workflow once more, and confirm the live app at https://india-rupee-dashboard.streamlit.app/ shows the new reserves figure and an updated "Last successful refresh" time.
+```
+
+## Prompt 7 (2026-11-30)
+
+```
+Now create my submission document as a Word file in this folder, named Country_Dashboard_Submission_Manasa_Nandini_Manimozhi.docx. Put my full name, Manasa Nandini Manimozhi, on the title page and in the footer. Course: International Finance, Kellogg School of Management, Fall 2026.
+
+First, check whether the scheduled GitHub Actions run at 13:17 UTC on 1 December 2026 has happened. If it has, add it to VERIFICATION.md and the refresh evidence, then commit and push.
+
+Sections:
+1. Dashboard: my question, the live link (https://india-rupee-dashboard.streamlit.app/), the GitHub link, a full screenshot of the dashboard, and a short draft paragraph (5 to 6 sentences, plain language, balanced) on what the indicators currently suggest about the rupee. Mention that some series lag by weeks or months. I will edit this paragraph myself.
+2. Data: one table for all 8 indicators with units, frequency, original publisher and link, latest observation date, and any transformation. State the exchange rate quotation conventions (INR per USD: higher = weaker rupee; REER: higher = stronger rupee) and the sample period. Add short notes on the CPI and GDP base-year changes and on the FX reserves gold valuation.
+3. Automation: how the daily refresh works in plain words, including the schedule, the refresh log, keeping old data when a download fails, and the difference between "last successful refresh" and "latest observation date".
+4. Verification: the check table and hand calculations from VERIFICATION.md, with each source screenshot from the screenshots folder placed next to its row and labelled with its number.
+5. Refresh evidence: the runs table, the partial run and the fix, the INR move from 92.91 to 92.99, and the Actions and dashboard screenshots.
+6. Prompts: every prompt from PROMPTS.md word for word and in order, including this one. Say that I used Claude Code to build the dashboard.
+7. Known limitations: from the README.
+
+Keep the writing plain and short, about 6 to 8 pages before the prompts appendix. If any screenshot on the checklist is missing from the screenshots folder, tell me which ones instead of leaving a gap. When done, open the document so I can check it.
 ```
