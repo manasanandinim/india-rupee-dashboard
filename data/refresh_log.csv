@@ -7,3 +7,11 @@ run_time_utc,overall_status,series,status,n_rows,latest_date,latest_value,error
 2026-12-01 00:49:29,success,fx_reserves,ok,201,2026-09-01,749.948,
 2026-12-01 00:49:29,success,gdp_growth,ok,58,2026-07-01,7.9208,
 2026-12-01 00:49:29,success,current_account,ok,61,2026-04-01,-0.4523,
+2026-12-01 01:09:40,partial,fx_inr_usd,failed,4224,2026-11-23,92.91,"RuntimeError: Download failed after 3 tries: https://fred.stlouisfed.org/graph/fredgraph.csv (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120))"
+2026-12-01 01:09:40,partial,reer,ok,202,2026-10-01,91.28,
+2026-12-01 01:09:40,partial,policy_rate,ok,4592,2026-10-19,5.5,
+2026-12-01 01:09:40,partial,cpi_inflation,ok,152,2026-10-01,6.09,
+2026-12-01 01:09:40,partial,rate_gap,failed,179,2026-10-01,2.25,"RuntimeError: Download failed after 3 tries: https://fred.stlouisfed.org/graph/fredgraph.csv (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120))"
+2026-12-01 01:09:40,partial,fx_reserves,ok,201,2026-09-01,749.948,
+2026-12-01 01:09:40,partial,gdp_growth,ok,58,2026-07-01,7.9208,
+2026-12-01 01:09:40,partial,current_account,ok,61,2026-04-01,-0.4523,
