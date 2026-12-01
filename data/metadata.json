@@ -2,13 +2,13 @@
   "series": {
     "fx_inr_usd": {
       "first_date": "2010-01-04",
-      "latest_date": "2026-11-23",
-      "latest_value": 92.91,
-      "n_obs": 4224,
-      "source_used": "Federal Reserve Board H.10 via FRED (DEXINUS)",
-      "status": "failed",
-      "last_success_utc": "2026-12-01T00:49:29+00:00",
-      "error": "RuntimeError: Download failed after 3 tries: https://fred.stlouisfed.org/graph/fredgraph.csv (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120))",
+      "latest_date": "2026-11-27",
+      "latest_value": 92.99,
+      "n_obs": 4227,
+      "source_used": "Federal Reserve Board H.10 (federalreserve.gov)",
+      "status": "ok",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
+      "error": null,
       "last_attempt_utc": "2026-12-01T01:09:40+00:00"
     },
     "reer": {
@@ -18,7 +18,7 @@
       "n_obs": 202,
       "source_used": "BIS effective exchange rates (WS_EER, M.R.B.IN)",
       "status": "ok",
-      "last_success_utc": "2026-12-01T01:09:40+00:00",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
       "error": null
     },
     "policy_rate": {
@@ -28,7 +28,7 @@
       "n_obs": 4592,
       "source_used": "BIS central bank policy rates (WS_CBPOL, D.IN)",
       "status": "ok",
-      "last_success_utc": "2026-12-01T01:09:40+00:00",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
       "error": null
     },
     "cpi_inflation": {
@@ -39,7 +39,7 @@
       "source_used": "MOSPI",
       "base_switch": "2026-01-01",
       "status": "ok",
-      "last_success_utc": "2026-12-01T01:09:40+00:00",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
       "error": null
     },
     "rate_gap": {
@@ -47,10 +47,10 @@
       "latest_date": "2026-10-01",
       "latest_value": 2.25,
       "n_obs": 179,
-      "source_used": "OECD (India 10y) and Federal Reserve H.15 via FRED (GS10)",
-      "status": "failed",
-      "last_success_utc": "2026-12-01T00:49:29+00:00",
-      "error": "RuntimeError: Download failed after 3 tries: https://fred.stlouisfed.org/graph/fredgraph.csv (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120))",
+      "source_used": "OECD (India 10y) and Federal Reserve H.15 (federalreserve.gov, monthly average of daily)",
+      "status": "ok",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
+      "error": null,
       "last_attempt_utc": "2026-12-01T01:09:40+00:00"
     },
     "fx_reserves": {
@@ -60,7 +60,7 @@
       "n_obs": 201,
       "source_used": "IMF International Liquidity (IL) dataset, TRGMV_REVS",
       "status": "ok",
-      "last_success_utc": "2026-12-01T01:09:40+00:00",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
       "error": null
     },
     "gdp_growth": {
@@ -71,7 +71,7 @@
       "source_used": "MOSPI National Accounts (quarterly GDP, constant prices)",
       "base_switch": "2023-04-01",
       "status": "ok",
-      "last_success_utc": "2026-12-01T01:09:40+00:00",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
       "error": null
     },
     "current_account": {
@@ -81,15 +81,12 @@
       "n_obs": 61,
       "source_used": "IMF BOP (current account, USD) / MOSPI nominal GDP converted at quarterly average H.10 rate",
       "status": "ok",
-      "last_success_utc": "2026-12-01T01:09:40+00:00",
+      "last_success_utc": "2026-12-01T01:26:54+00:00",
       "error": null
     }
   },
-  "last_run_utc": "2026-12-01T01:09:40+00:00",
-  "last_run_failures": [
-    "fx_inr_usd",
-    "rate_gap"
-  ],
-  "last_successful_refresh_utc": "2026-12-01T00:49:29+00:00",
-  "last_run_status": "partial"
+  "last_run_utc": "2026-12-01T01:26:54+00:00",
+  "last_run_failures": [],
+  "last_successful_refresh_utc": "2026-12-01T01:26:54+00:00",
+  "last_run_status": "success"
 }
