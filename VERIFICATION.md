@@ -2,7 +2,7 @@
 
 How the dashboard's numbers were checked, and evidence that the automatic refresh works.
 
-Checked on 30 November 2026 (US Central) / 1 December 2026 (UTC), against the data committed by refresh run [46553348210](https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46553348210).
+Checked on 30 November 2026 (US Central) / 1 December 2026 (UTC), against the data committed by refresh run [46553348210](https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46553348210). FX reserves were rechecked after the switch described in 1c, against run [46558049037](https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46558049037). The live app showed US$ 737.8 bn afterwards.
 
 ## 1. Data checks
 
@@ -108,6 +108,8 @@ Every refresh run so far. US Central times are CST (UTC-6).
 | 4 | 1 Dec 2026, 01:09 | 30 Nov, 7:09 PM | Manual (`workflow_dispatch`), GitHub Actions | **Partial: 6 of 8.** INR per USD and rate gap failed | [run 46551014184](https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46551014184) |
 | 5 | about 1 Dec 2026, 01:24 | 30 Nov, about 7:24 PM | Manual, local test of the fix | Success, 8 of 8. Results discarded, not committed or logged | none (local) |
 | 6 | 1 Dec 2026, 01:26 | 30 Nov, 7:26 PM | Manual (`workflow_dispatch`), GitHub Actions | **Success: 8 of 8**, 40 seconds | [run 46553348210](https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46553348210) |
+| 7 | 1 Dec 2026, 02:01 | 30 Nov, 8:01 PM | Manual, local test of the FX reserves switch | Success, 8 of 8. Reserves 737.80 bn. Results discarded, not committed or logged | none (local) |
+| 8 | 1 Dec 2026, 02:03 | 30 Nov, 8:03 PM | Manual (`workflow_dispatch`), GitHub Actions | **Success: 8 of 8**, first run with reserves at RBI's gold valuation (737.80 bn) | [run 46558049037](https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46558049037) |
 
 No scheduled run has happened yet. The first is due at 13:17 UTC on 1 December 2026 (7:17 AM US Central).
 
@@ -128,7 +130,7 @@ No scheduled run has happened yet. The first is due at 13:17 UTC on 1 December 2
 
 1. **Actions overview:** https://github.com/manasanandinim/india-rupee-dashboard/actions/workflows/refresh-data.yml showing both "Refresh data" runs (manually run, 1 Dec) with their status and times.
 2. **Run 4, partial:** https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46551014184 showing the yellow warning annotation "Partial refresh. Failed series (previous data kept): fx_inr_usd, rate_gap". Then click the job, expand **Download all series**, and capture the `FAILED (previous data kept)` lines and `Done: partial. 6 ok, 2 failed`.
-3. **Run 6, success:** https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46553348210. Expand **Download all series** and capture `ok: 4227 obs, latest 2026-11-27 = 92.99` and `Done: success. 8 ok, 0 failed`. Also expand **Commit updated data and log** to show the push.
+3. **Runs 6 and 8, success:** https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46553348210. Expand **Download all series** and capture `ok: 4227 obs, latest 2026-11-27 = 92.99` and `Done: success. 8 ok, 0 failed`. Also expand **Commit updated data and log** to show the push. For run 8 (https://github.com/manasanandinim/india-rupee-dashboard/actions/runs/46558049037) capture `ok: 201 obs, latest 2026-09-01 = 737.7965` under fx_reserves.
 4. **Commit history:** https://github.com/manasanandinim/india-rupee-dashboard/commits/main showing the bot's "Data refresh ..." commits by github-actions[bot].
-5. **Dashboard refresh log:** on https://india-rupee-dashboard.streamlit.app/ scroll to **Refresh log**. Capture the summary table (runs at 00:49 success, 01:09 partial, 01:26 success). Then open **Show per-series detail for these runs** and capture the two `failed` rows from the 01:09 run with their error text.
+5. **Dashboard refresh log:** on https://india-rupee-dashboard.streamlit.app/ scroll to **Refresh log**. Capture the summary table (runs at 00:49 success, 01:09 partial, 01:26 success, 02:03 success). Then open **Show per-series detail for these runs** and capture the two `failed` rows from the 01:09 run with their error text.
 6. **Dashboard header:** the "Last successful refresh" line at the top of the dashboard.
