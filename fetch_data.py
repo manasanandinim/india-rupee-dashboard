@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import traceback
@@ -43,13 +44,13 @@ FY_QUARTER = {"Q1": (0, 4), "Q2": (0, 7), "Q3": (0, 10), "Q4": (1, 1)}
 # --------------------------------------------------------------------------- helpers
 
 def http_get(url: str, params: dict | None = None, headers: dict | None = None,
-             tries: int = 3) -> requests.Response:
+             tries: int = 3, timeout: int = TIMEOUT) -> requests.Response:
     h = dict(HEADERS)
     h.update(headers or {})
     last_err: Exception | None = None
     for attempt in range(tries):
         try:
-            r = requests.get(url, params=params, headers=h, timeout=TIMEOUT)
+            r = requests.get(url, params=params, headers=h, timeout=timeout)
             r.raise_for_status()
             return r
         except requests.RequestException as e:
@@ -65,13 +66,49 @@ def require(df: pd.DataFrame, name: str, min_rows: int = 10) -> pd.DataFrame:
 
 
 def fred(series_id: str) -> pd.DataFrame:
-    """FRED CSV download (used only for Federal Reserve series that FRED republishes)."""
-    r = http_get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": series_id})
+    """FRED CSV download. Backup only: FRED throttles cloud servers such as GitHub Actions,
+    so keep the timeout short and the Federal Reserve's own files are tried first."""
+    r = http_get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": series_id},
+                 tries=2, timeout=30)
     df = pd.read_csv(StringIO(r.text), na_values=".")
     df.columns = ["date", "value"]
     df["date"] = pd.to_datetime(df["date"])
     df["value"] = pd.to_numeric(df["value"], errors="coerce")
     return require(df.dropna(), f"FRED {series_id}")
+
+
+def fed_h10_inr() -> pd.DataFrame:
+    """INR per USD from the Federal Reserve's H.10 historical data page for India."""
+    r = http_get("https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm")
+    pairs = re.findall(r'<th[^>]*>\s*(\d{1,2}-[A-Z]{3}-\d{2})\s*</th>\s*<td[^>]*>\s*([^<\s]+)\s*</td>', r.text)
+    df = pd.DataFrame(pairs, columns=["date", "value"])
+    df["date"] = pd.to_datetime(df["date"], format="%d-%b-%y")
+    df["value"] = pd.to_numeric(df["value"], errors="coerce")  # "ND" (no data) -> NaN
+    return require(df.dropna().sort_values("date").reset_index(drop=True), "Fed H.10 INR")
+
+
+H15_PACKAGE = ("https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&series=bf17364827e38702b42a58cf8eaa3f78"
+               "&lastobs=&from=&to=&filetype=csv&label=include&layout=seriescolumn&type=package")
+
+
+def fed_h15_10y_monthly() -> pd.DataFrame:
+    """US 10-year Treasury constant maturity yield: monthly average of the Fed's daily H.15 series
+    (RIFLGFCY10_N.B). This is how the Fed builds its monthly series (FRED GS10); checked equal
+    to GS10 within 0.01 over 2011-2026. An incomplete latest month is dropped."""
+    raw = pd.read_csv(StringIO(http_get(H15_PACKAGE).text), header=None, low_memory=False)
+    ids = raw.iloc[:6].astype(str).apply(lambda c: c.str.strip())
+    col = [i for i in range(raw.shape[1]) if (ids[i] == "H15/H15/RIFLGFCY10_N.B").any()]
+    if not col:
+        raise ValueError("10-year series RIFLGFCY10_N.B not found in H.15 package")
+    body = raw.iloc[6:]
+    daily = pd.DataFrame({"date": pd.to_datetime(body[0], errors="coerce"),
+                          "value": pd.to_numeric(body[col[0]], errors="coerce")}).dropna()
+    monthly = daily.set_index("date")["value"].resample("MS").mean().round(2).reset_index()
+    # Keep the latest month only once its last business day is in the data (a complete month)
+    last = daily["date"].max()
+    if last < last.to_period("M").start_time + pd.offsets.BMonthEnd(0):
+        monthly = monthly[monthly["date"] < last.to_period("M").start_time]
+    return require(monthly, "Fed H.15 10y monthly")
 
 
 def bis(flow: str, key: str, start: str) -> pd.DataFrame:
@@ -127,8 +164,12 @@ def from_start(df: pd.DataFrame) -> pd.DataFrame:
 # --------------------------------------------------------------------------- series
 
 def get_fx() -> tuple[pd.DataFrame, dict]:
-    df = fred("DEXINUS")  # Federal Reserve H.10, noon buying rates in New York
-    return from_start(df), {"source_used": "Federal Reserve Board H.10 via FRED (DEXINUS)"}
+    # Federal Reserve H.10, noon buying rates in New York. Fed's own file first, FRED as backup.
+    try:
+        return from_start(fed_h10_inr()), {"source_used": "Federal Reserve Board H.10 (federalreserve.gov)"}
+    except Exception as e:
+        print(f"  Fed H.10 page failed ({e}); trying FRED DEXINUS", file=sys.stderr)
+        return from_start(fred("DEXINUS")), {"source_used": "Federal Reserve Board H.10 via FRED (DEXINUS), backup"}
 
 
 def get_reer() -> tuple[pd.DataFrame, dict]:
@@ -202,11 +243,16 @@ def get_rate_gap() -> tuple[pd.DataFrame, dict]:
     raw = pd.read_csv(StringIO(r.text))
     india = pd.DataFrame({"date": pd.to_datetime(raw["TIME_PERIOD"]),
                           "india_10y": pd.to_numeric(raw["OBS_VALUE"], errors="coerce")}).dropna()
-    us = fred("GS10").rename(columns={"value": "us_10y"})  # Fed H.15, monthly average
+    try:  # Fed H.15 daily 10-year, averaged by month (= FRED GS10)
+        us, us_src = fed_h15_10y_monthly(), "Federal Reserve H.15 (federalreserve.gov, monthly average of daily)"
+    except Exception as e:
+        print(f"  Fed H.15 package failed ({e}); trying FRED GS10", file=sys.stderr)
+        us, us_src = fred("GS10"), "Federal Reserve H.15 via FRED (GS10), backup"
+    us = us.rename(columns={"value": "us_10y"})
     df = india.merge(us, on="date", how="inner").sort_values("date")
     df["value"] = df["india_10y"] - df["us_10y"]
     df = df[df["date"] >= START][["date", "value", "india_10y", "us_10y"]].reset_index(drop=True)
-    return require(df, "rate gap"), {"source_used": "OECD (India 10y) and Federal Reserve H.15 via FRED (GS10)"}
+    return require(df, "rate gap"), {"source_used": f"OECD (India 10y) and {us_src}"}
 
 
 def get_reserves() -> tuple[pd.DataFrame, dict]:

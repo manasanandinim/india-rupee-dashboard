@@ -10,17 +10,17 @@ A Streamlit dashboard tracking eight indicators for India's economy and currency
 - Every run appends one row per series to `data/refresh_log.csv` (run time, overall status success/partial/failed, and each series' status, row count, latest observation date and latest value). The dashboard shows the last 10 runs.
 - A series that fails to download, or returns fewer rows or an older latest date than the saved copy, is **not** overwritten. Its previous data is kept and the failure is logged.
 
-No API keys are needed.
+No API keys are needed. FRED is used only as a backup route to Federal Reserve data: it throttles cloud servers such as GitHub Actions, so the Fed's own files are tried first.
 
 ## Indicators and sources
 
 | # | Indicator | Original publisher | Endpoint | Frequency |
 |---|---|---|---|---|
-| 1 | INR per 1 USD | Federal Reserve Board, H.10 (noon buying rates in New York), accessed via FRED | `fred.stlouisfed.org/graph/fredgraph.csv?id=DEXINUS` | Daily |
+| 1 | INR per 1 USD | Federal Reserve Board, H.10 (noon buying rates in New York) | `federalreserve.gov/releases/h10/hist/dat00_in.htm` (backup: FRED `DEXINUS`) | Daily |
 | 2 | Real effective exchange rate, broad (64 economies) | BIS | `stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN` | Monthly |
 | 3 | RBI policy repo rate | RBI, compiled by BIS | `stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN` | Daily |
 | 4 | CPI inflation, YoY % | MOSPI (eSankhyiki API). Backup: IMF CPI dataset | 2012 base: `api.mospi.gov.in/api/cpi/getCPIIndex`; 2024 base: `api.mospi.gov.in/api/cpi/getCPIData` | Monthly |
-| 5 | India 10y minus US 10y yield | OECD (India, data from RBI); Federal Reserve H.15 via FRED (US, `GS10` monthly average) | `sdmx.oecd.org/.../DSD_STES@DF_FINMARK,4.0/IND.M.IRLT.PA.....`; `fredgraph.csv?id=GS10` | Monthly |
+| 5 | India 10y minus US 10y yield | OECD (India, data from RBI); Federal Reserve H.15 (US 10-year, monthly average of daily = GS10) | `sdmx.oecd.org/.../DSD_STES@DF_FINMARK,4.0/IND.M.IRLT.PA.....`; Fed Data Download Program H.15 package (backup: FRED `GS10`) | Monthly |
 | 6 | FX reserves incl. gold, US$ bn | IMF International Liquidity (data reported by RBI) | `api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/IND.TRGMV_REVS.USD.M` | Monthly |
 | 7 | Real GDP growth, YoY % | MOSPI National Accounts (eSankhyiki API), constant prices | `api.mospi.gov.in/api/nas/getNASData` (base 2011-12 and 2022-23, indicator 5) | Quarterly |
 | 8 | Current account, % of GDP | IMF BOP (CA in US$) / MOSPI nominal GDP at the quarter's average H.10 rate | `api.imf.org/.../IMF.STA,BOP/IND.NETCD_T.CAB.USD.Q` | Quarterly |

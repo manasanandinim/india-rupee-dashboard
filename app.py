@@ -34,10 +34,9 @@ SERIES = {
         "direction": "Higher = rupee weaker.",
         "why": "This is the headline answer to the question: a rising line means each dollar costs more rupees.",
         "units": "INR per 1 USD. A higher number means a weaker rupee.",
-        "frequency": "Daily (business days; released weekly)",
-        "sources": [("Federal Reserve Board, H.10 (noon buying rates in New York), accessed via FRED",
-                     "https://www.federalreserve.gov/releases/h10/"),
-                    ("FRED series DEXINUS", "https://fred.stlouisfed.org/series/DEXINUS")],
+        "frequency": "Daily (business days)",
+        "sources": [("Federal Reserve Board, H.10 (noon buying rates in New York)",
+                     "https://www.federalreserve.gov/releases/h10/")],
         "transform": "None. Rates as published. Days with no New York quote (US holidays) are left out.",
         "kind": "daily",
         "metric": "INR per USD",
@@ -102,10 +101,10 @@ SERIES = {
         "frequency": "Monthly",
         "sources": [("India 10-year yield: OECD Main Economic Indicators (data from Reserve Bank of India)",
                      "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_FINMARK&df[ag]=OECD.SDD.STES"),
-                    ("US 10-year Treasury: Federal Reserve Board, H.15 (monthly average, GS10), accessed via FRED",
-                     "https://www.federalreserve.gov/releases/h15/")],
-        "transform": "India 10-year yield (monthly, OECD) minus US 10-year Treasury yield (monthly average of daily "
-                     "rates, FRED GS10). Hover to see both yields.",
+                    ("US 10-year Treasury: Federal Reserve Board, H.15", "https://www.federalreserve.gov/releases/h15/")],
+        "transform": "India 10-year yield (monthly, OECD) minus US 10-year Treasury yield (monthly average of the "
+                     "Fed's daily H.15 10-year constant-maturity yield, the same figure FRED publishes as GS10). "
+                     "Hover to see both yields.",
         "kind": "monthly",
         "metric": "India minus US 10y yield",
         "fmt": "{:.2f} pp",
@@ -374,6 +373,14 @@ def footnote(sid: str, info: dict, df: pd.DataFrame, meta: dict) -> str:
     latest = df.dropna(subset=["value"])["date"].iloc[-1]
     sources = "; ".join(f"[{name}]({url})" for name, url in info["sources"])
     source_used = meta.get("source_used", "")
+    # Say how the Fed data was actually obtained on the last successful refresh
+    if sid == "fx_inr_usd":
+        sources += ("; accessed via [FRED (DEXINUS)](https://fred.stlouisfed.org/series/DEXINUS)" if "FRED" in source_used
+                    else "; downloaded from the [H.10 historical data page for India]"
+                         "(https://www.federalreserve.gov/releases/h10/hist/dat00_in.htm) (backup: FRED DEXINUS)")
+    if sid == "rate_gap":
+        sources += ("; US yield accessed via [FRED (GS10)](https://fred.stlouisfed.org/series/GS10)" if "FRED" in source_used
+                    else "; US yield downloaded from the Fed's Data Download Program (backup: FRED GS10)")
     if sid == "cpi_inflation" and source_used.startswith("IMF"):
         sources = ("**Backup in use:** [International Monetary Fund, CPI dataset](https://data.imf.org/en/datasets/IMF.STA:CPI) "
                    "(MOSPI download failed on the last refresh). Primary: " + sources)
@@ -516,7 +523,7 @@ for sid, info in SERIES.items():
 st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 st.caption("Data is refreshed by `fetch_data.py` (run daily by a GitHub Actions workflow). The dashboard only reads "
            "the saved files in `data/`. Primary sources only: central banks, national statistics offices, IMF, BIS, "
-           "OECD. FRED is used only to access Federal Reserve series.")
+           "OECD. FRED is used only as a backup route to Federal Reserve series.")
 
 # Refresh log
 st.subheader("Refresh log")
