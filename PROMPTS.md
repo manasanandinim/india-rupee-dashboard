@@ -92,3 +92,58 @@ Trigger the workflow manually once now, wait for it to finish, and show me the r
 DEPLOY
 Then give me step-by-step instructions to deploy the app on Streamlit Community Cloud from this repo, and confirm that the live app will show new data each time the workflow commits.
 ```
+
+## Prompt 4 (2026-11-30)
+
+```
+The dashboard is now live at https://india-rupee-dashboard.streamlit.app/ . Add that link to the README and the GitHub repo description.
+
+Next, document the data checks. Create VERIFICATION.md and link it from the README.
+
+For each of the 8 series, take the latest observation on the dashboard and check it against the original publisher's own human-readable release or table, not the same API file the dashboard downloads, so the check is independent:
+- INR per USD: Federal Reserve H.10 release page
+- REER: BIS data portal page for India's broad REER
+- Repo rate: RBI's October 2026 monetary policy press release
+- CPI inflation: MOSPI's CPI press release for the latest month
+- India and US 10-year yields: OECD Data Explorer for India and Federal Reserve H.15 for the US, then redo the subtraction
+- FX reserves: IMF data portal or RBI Weekly Statistical Supplement for the same month
+- Real GDP growth: MOSPI's quarterly GDP press release of 30 November 2026
+- Current account: RBI's balance of payments press release for April to June 2026
+
+For every calculated series (rate gap, current account % of GDP, and any growth or inflation rate you calculate yourself), show the inputs and redo the calculation by hand in the table.
+
+Table columns: series, observation date, dashboard value, source value, source link, match (yes/no), notes (for example rounding differences). If anything does not match beyond rounding, stop and tell me before changing anything.
+
+Then give me a checklist of exactly which pages I should open and screenshot myself as evidence: the link, and which number to look for on each page.
+
+Also add a "Refresh evidence" section to VERIFICATION.md listing every refresh run so far (time in UTC and US Central, manual or scheduled, result, link to the GitHub Actions run). Include the partial run where the FRED download timed out, explain that the previous data was kept, and describe the fix that followed. Point out that INR per USD moved from 92.91 (23 Nov) to 92.99 (27 Nov) between runs. Tell me which screenshots to take of the Actions tab and of the dashboard's refresh log section.
+
+Commit and push when done.
+```
+
+## Prompt 5 (2026-11-30)
+
+```
+Don't switch yet. First find out why the two reserve figures differ:
+
+1. Tell me exactly which RBI figure you compared against: the publication name and the exact date it refers to.
+2. The dashboard's number is an end-of-month figure from the IMF reserves template. Compare it like for like with RBI's own monthly "International Reserves and Foreign Currency Liquidity" template for end-September 2026, published on the RBI website, which uses the same definition and the same date.
+3. Break both numbers into their parts (foreign currency assets, gold, SDRs, reserve position in the IMF) and show where the gap comes from.
+
+If the like-for-like check matches, keep the current series, use the RBI monthly template as the verification source, and add a note under the chart that RBI's weekly figures can differ from month-end values because of the date and changes in gold prices. If it still doesn't match, explain why, recommend which figure to use, and wait for me.
+
+For the Fed Data Download Program retiring on 1 July 2027: add it to the README as a known limitation. No change needed now.
+
+Then continue with VERIFICATION.md, the refresh evidence, the screenshot checklist, and commit and push as planned.
+```
+
+## Prompt 6 (2026-11-30)
+
+```
+Yes, switch FX reserves to TRGNV, the IMF series that values gold the way RBI does.
+
+- Update the chart's source label and the note under the chart: explain in plain words that RBI values its gold below the market price (about 90% of it), so this series matches RBI's published reserves, and that the IMF's full market-value series is about US$ 12 bn higher at end-September 2026.
+- Look briefly for RBI's own documentation of how it values gold for reserves reporting. If you find it, cite it. If not, keep the "about 90%" wording and mark the reason as unconfirmed.
+- Re-run fetch_data.py, confirm the dashboard now shows about US$ 737.8 bn for September 2026, and finish the reserves row in VERIFICATION.md (keep the breakdown table there, since it documents why we switched).
+- Commit and push, trigger the GitHub Actions workflow once more, and confirm the live app at https://india-rupee-dashboard.streamlit.app/ shows the new reserves figure and an updated "Last successful refresh" time.
+```

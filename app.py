@@ -117,14 +117,24 @@ SERIES = {
                "is defending the currency.",
         "units": "US$ billions",
         "frequency": "Monthly (end of month)",
-        "sources": [("International Monetary Fund, International Liquidity (IL) dataset "
-                     "(data reported by Reserve Bank of India)", "https://data.imf.org/en/datasets/IMF.STA:IL")],
-        "transform": "Converted from US dollars to US$ billions. Total reserves including gold at market value.",
-        "note": "The total includes gold at market value, so it can rise or fall with gold prices (and with the "
-                "dollar value of non-dollar assets) even when the RBI does nothing.",
+        "sources": [("International Monetary Fund, International Liquidity (IL) dataset, total reserves with gold "
+                     "valued as RBI values it (data reported by Reserve Bank of India)",
+                     "https://data.imf.org/en/datasets/IMF.STA:IL"),
+                    ("Matches RBI's monthly reserves template",
+                     "https://www.rbi.org.in/scripts/Bs_sddsviewhtmldetails.aspx?pg=IMF31102026.html")],
+        "transform": "Converted from US dollars to US$ billions. Total official reserves: foreign currency assets, "
+                     "gold, SDRs and the reserve position in the IMF.",
+        "note": "RBI values its gold below the market price, at 90% of the London (LBMA) gold price according to "
+                "[RBI's accounting policy](https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1442). "
+                "This series uses the same valuation, so it matches the reserves RBI publishes (US$ 737.8 bn at "
+                "end-September 2026). The IMF also publishes a version with gold at full market price, which was "
+                "about US$ 12 bn higher at end-September 2026. Gold is still revalued as its price moves, so reserves "
+                "can rise or fall with gold prices (and with the dollar value of non-dollar assets) even when the RBI "
+                "does nothing. RBI's weekly figures are for a Friday, not the month end, so they can differ from "
+                "this month-end value.",
         "kind": "monthly",
         "metric": "FX reserves",
-        "fmt": "${:,.0f} bn",
+        "fmt": "${:,.1f} bn",
         "change": "level_pct",
         "change_unit": "bn",
     },
@@ -254,7 +264,7 @@ def fmt_change(info: dict, latest: float, prev: float) -> str | None:
     if kind == "pct":
         return f"{pct:+.1f}%"
     if info.get("change_unit") == "bn":
-        return f"{diff:+,.0f} bn ({pct:+.1f}%)"
+        return f"{diff:+,.1f} bn ({pct:+.1f}%)"
     return f"{diff:+.2f} {info.get('change_unit', '')} ({pct:+.1f}%)"
 
 

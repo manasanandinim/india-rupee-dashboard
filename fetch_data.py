@@ -256,12 +256,15 @@ def get_rate_gap() -> tuple[pd.DataFrame, dict]:
 
 
 def get_reserves() -> tuple[pd.DataFrame, dict]:
-    df = imf("IL", "IND.TRGMV_REVS.USD.M")  # total reserves incl. gold at market value, USD
+    # Total official reserve assets with gold at national valuation (TRGNV), i.e. valued the way RBI values it
+    # (90% of the LBMA price). This matches RBI's own monthly reserves template. The IMF's full market-value
+    # series (TRGMV) was about US$ 12 bn higher at end-September 2026; see VERIFICATION.md.
+    df = imf("IL", "IND.TRGNV_REVS.USD.M")
     df["value"] = df["value"] / 1e9
     if not (100 < df["value"].iloc[-1] < 3000):
         raise ValueError(f"Reserves value looks wrong: {df['value'].iloc[-1]} bn")
     df = df[df["date"] >= START].reset_index(drop=True)
-    return df, {"source_used": "IMF International Liquidity (IL) dataset, TRGMV_REVS"}
+    return df, {"source_used": "IMF International Liquidity (IL) dataset, TRGNV_REVS (gold at RBI valuation)"}
 
 
 def mospi_gdp(base_year: str) -> pd.DataFrame:

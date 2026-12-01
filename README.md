@@ -1,5 +1,9 @@
 # India rupee dashboard
 
+**Live dashboard: https://india-rupee-dashboard.streamlit.app/**
+
+Data checks against each publisher's own releases, and evidence of the automatic refresh: [VERIFICATION.md](VERIFICATION.md)
+
 **Question:** Is the Indian rupee likely to keep weakening against the US dollar, and what is driving it?
 
 A Streamlit dashboard tracking eight indicators for India's economy and currency. It updates itself every day.
@@ -21,7 +25,7 @@ No API keys are needed. FRED is used only as a backup route to Federal Reserve d
 | 3 | RBI policy repo rate | RBI, compiled by BIS | `stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN` | Daily |
 | 4 | CPI inflation, YoY % | MOSPI (eSankhyiki API). Backup: IMF CPI dataset | 2012 base: `api.mospi.gov.in/api/cpi/getCPIIndex`; 2024 base: `api.mospi.gov.in/api/cpi/getCPIData` | Monthly |
 | 5 | India 10y minus US 10y yield | OECD (India, data from RBI); Federal Reserve H.15 (US 10-year, monthly average of daily = GS10) | `sdmx.oecd.org/.../DSD_STES@DF_FINMARK,4.0/IND.M.IRLT.PA.....`; Fed Data Download Program H.15 package (backup: FRED `GS10`) | Monthly |
-| 6 | FX reserves incl. gold, US$ bn | IMF International Liquidity (data reported by RBI) | `api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/IND.TRGMV_REVS.USD.M` | Monthly |
+| 6 | FX reserves incl. gold (gold at RBI's valuation), US$ bn | IMF International Liquidity (data reported by RBI); matches RBI's monthly reserves template | `api.imf.org/external/sdmx/2.1/data/IMF.STA,IL/IND.TRGNV_REVS.USD.M` | Monthly |
 | 7 | Real GDP growth, YoY % | MOSPI National Accounts (eSankhyiki API), constant prices | `api.mospi.gov.in/api/nas/getNASData` (base 2011-12 and 2022-23, indicator 5) | Quarterly |
 | 8 | Current account, % of GDP | IMF BOP (CA in US$) / MOSPI nominal GDP at the quarter's average H.10 rate | `api.imf.org/.../IMF.STA,BOP/IND.NETCD_T.CAB.USD.Q` | Quarterly |
 
@@ -61,3 +65,10 @@ streamlit run app.py
 **How new data reaches the live app.** The workflow commits the refreshed `data/` files to `main`. Streamlit Community Cloud watches the branch and pulls each new commit, and the app reloads its data whenever the files change, so visitors see the new data on their next page load. If the app has been asleep (no visitors for a while), it wakes on the next visit and starts from the latest commit.
 
 If a source fails on a given day, the workflow still commits whatever succeeded. The failed series keeps its previous data, and the dashboard shows a warning naming it.
+
+## Known limitations
+
+- **Federal Reserve Data Download Program retires on 1 July 2027.** The US 10-year Treasury yield (used in the India minus US rate gap) is downloaded from the Fed's Data Download Program (H.15 package). After that date `fetch_data.py` falls back to FRED (`GS10`), but FRED often times out from GitHub Actions servers, so the rate gap may stop updating. Before July 2027 the US yield needs a new route (for example the US Treasury's daily yield curve download). The INR per USD rate comes from the H.10 release's historical data page, not the Data Download Program. No change has been made yet.
+- **FRED throttles cloud servers.** It is only a backup route for Federal Reserve data for this reason (see the partial refresh on 1 Dec 2026 in [VERIFICATION.md](VERIFICATION.md)).
+- **MOSPI's 2024-base CPI endpoint is undocumented.** `getCPIData` is what MOSPI's own eSankhyiki portal uses but is not in its public API documentation. If it changes, the IMF CPI dataset is used as a backup and the dashboard says so.
+- **The repo rate comes from BIS, a few weeks behind RBI.** A policy change shows up after BIS updates its data.
