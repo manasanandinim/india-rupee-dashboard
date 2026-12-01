@@ -1,0 +1,22 @@
+# Local environment and caches (never commit)
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.tmp
+.DS_Store
+
+# Secrets and keys (this project needs none, but never commit them)
+.env
+.env.*
+*.env
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Local editor / assistant settings
+.claude/
+.vscode/
+.idea/
