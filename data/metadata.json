@@ -7,7 +7,7 @@
       "n_obs": 4232,
       "source_used": "Federal Reserve Board H.10 (federalreserve.gov)",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null,
       "last_attempt_utc": "2026-12-01T01:09:40+00:00"
     },
@@ -18,7 +18,7 @@
       "n_obs": 202,
       "source_used": "BIS effective exchange rates (WS_EER, M.R.B.IN)",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null
     },
     "policy_rate": {
@@ -28,7 +28,7 @@
       "n_obs": 4592,
       "source_used": "BIS central bank policy rates (WS_CBPOL, D.IN)",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null
     },
     "cpi_inflation": {
@@ -39,7 +39,7 @@
       "source_used": "MOSPI",
       "base_switch": "2026-01-01",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null
     },
     "rate_gap": {
@@ -49,7 +49,7 @@
       "n_obs": 180,
       "source_used": "OECD (India 10y) and Federal Reserve H.15 (federalreserve.gov, monthly average of daily)",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null,
       "last_attempt_utc": "2026-12-01T01:09:40+00:00"
     },
@@ -60,7 +60,7 @@
       "n_obs": 202,
       "source_used": "IMF International Liquidity (IL) dataset, TRGNV_REVS (gold at RBI valuation)",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null
     },
     "gdp_growth": {
@@ -71,7 +71,7 @@
       "source_used": "MOSPI National Accounts (quarterly GDP, constant prices)",
       "base_switch": "2023-04-01",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null
     },
     "current_account": {
@@ -81,12 +81,12 @@
       "n_obs": 61,
       "source_used": "IMF BOP (current account, USD) / MOSPI nominal GDP converted at quarterly average H.10 rate",
       "status": "ok",
-      "last_success_utc": "2026-12-10T04:10:31+00:00",
+      "last_success_utc": "2026-12-11T06:37:26+00:00",
       "error": null
     }
   },
-  "last_run_utc": "2026-12-10T04:10:31+00:00",
+  "last_run_utc": "2026-12-11T06:37:26+00:00",
   "last_run_failures": [],
-  "last_successful_refresh_utc": "2026-12-10T04:10:31+00:00",
+  "last_successful_refresh_utc": "2026-12-11T06:37:26+00:00",
   "last_run_status": "success"
 }
