@@ -223,3 +223,11 @@ run_time_utc,overall_status,series,status,n_rows,latest_date,latest_value,error
 2026-12-25 19:20:12,partial,fx_reserves,ok,202,2026-10-01,713.9649,
 2026-12-25 19:20:12,partial,gdp_growth,ok,58,2026-07-01,7.9208,
 2026-12-25 19:20:12,partial,current_account,ok,61,2026-04-01,-0.4523,
+2026-12-26 18:06:35,partial,fx_inr_usd,ok,4242,2026-12-18,92.31,
+2026-12-26 18:06:35,partial,reer,failed,203,2026-11-01,93.76,RuntimeError: Download failed after 3 tries: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN (503 Server Error: Service Unavailable for url: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN?format=csv&startPeriod=2010-01)
+2026-12-26 18:06:35,partial,policy_rate,failed,4592,2026-10-19,5.5,RuntimeError: Download failed after 3 tries: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN (503 Server Error: Service Unavailable for url: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?format=csv&startPeriod=2010-01-01)
+2026-12-26 18:06:35,partial,cpi_inflation,ok,153,2026-11-01,6.17,
+2026-12-26 18:06:35,partial,rate_gap,ok,180,2026-11-01,2.31,
+2026-12-26 18:06:35,partial,fx_reserves,ok,202,2026-10-01,713.9649,
+2026-12-26 18:06:35,partial,gdp_growth,ok,58,2026-07-01,7.9208,
+2026-12-26 18:06:35,partial,current_account,ok,61,2026-04-01,-0.4523,

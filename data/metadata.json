@@ -7,7 +7,7 @@
       "n_obs": 4242,
       "source_used": "Federal Reserve Board H.10 (federalreserve.gov)",
       "status": "ok",
-      "last_success_utc": "2026-12-25T19:20:12+00:00",
+      "last_success_utc": "2026-12-26T18:06:35+00:00",
       "error": null,
       "last_attempt_utc": "2026-12-01T01:09:40+00:00"
     },
@@ -20,7 +20,7 @@
       "status": "failed",
       "last_success_utc": "2026-12-22T19:55:27+00:00",
       "error": "RuntimeError: Download failed after 3 tries: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN (503 Server Error: Service Unavailable for url: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN?format=csv&startPeriod=2010-01)",
-      "last_attempt_utc": "2026-12-25T19:20:12+00:00"
+      "last_attempt_utc": "2026-12-26T18:06:35+00:00"
     },
     "policy_rate": {
       "first_date": "2010-01-01",
@@ -31,7 +31,7 @@
       "status": "failed",
       "last_success_utc": "2026-12-22T19:55:27+00:00",
       "error": "RuntimeError: Download failed after 3 tries: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN (503 Server Error: Service Unavailable for url: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?format=csv&startPeriod=2010-01-01)",
-      "last_attempt_utc": "2026-12-25T19:20:12+00:00"
+      "last_attempt_utc": "2026-12-26T18:06:35+00:00"
     },
     "cpi_inflation": {
       "first_date": "2014-01-01",
@@ -41,7 +41,7 @@
       "source_used": "MOSPI",
       "base_switch": "2026-01-01",
       "status": "ok",
-      "last_success_utc": "2026-12-25T19:20:12+00:00",
+      "last_success_utc": "2026-12-26T18:06:35+00:00",
       "error": null
     },
     "rate_gap": {
@@ -51,7 +51,7 @@
       "n_obs": 180,
       "source_used": "OECD (India 10y) and Federal Reserve H.15 (federalreserve.gov, monthly average of daily)",
       "status": "ok",
-      "last_success_utc": "2026-12-25T19:20:12+00:00",
+      "last_success_utc": "2026-12-26T18:06:35+00:00",
       "error": null,
       "last_attempt_utc": "2026-12-01T01:09:40+00:00"
     },
@@ -62,7 +62,7 @@
       "n_obs": 202,
       "source_used": "IMF International Liquidity (IL) dataset, TRGNV_REVS (gold at RBI valuation)",
       "status": "ok",
-      "last_success_utc": "2026-12-25T19:20:12+00:00",
+      "last_success_utc": "2026-12-26T18:06:35+00:00",
       "error": null,
       "last_attempt_utc": "2026-12-23T19:37:19+00:00"
     },
@@ -74,7 +74,7 @@
       "source_used": "MOSPI National Accounts (quarterly GDP, constant prices)",
       "base_switch": "2023-04-01",
       "status": "ok",
-      "last_success_utc": "2026-12-25T19:20:12+00:00",
+      "last_success_utc": "2026-12-26T18:06:35+00:00",
       "error": null
     },
     "current_account": {
@@ -84,12 +84,12 @@
       "n_obs": 61,
       "source_used": "IMF BOP (current account, USD) / MOSPI nominal GDP converted at quarterly average H.10 rate",
       "status": "ok",
-      "last_success_utc": "2026-12-25T19:20:12+00:00",
+      "last_success_utc": "2026-12-26T18:06:35+00:00",
       "error": null,
       "last_attempt_utc": "2026-12-23T19:37:19+00:00"
     }
   },
-  "last_run_utc": "2026-12-25T19:20:12+00:00",
+  "last_run_utc": "2026-12-26T18:06:35+00:00",
   "last_run_failures": [
     "reer",
     "policy_rate"
