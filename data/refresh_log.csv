@@ -271,3 +271,11 @@ run_time_utc,overall_status,series,status,n_rows,latest_date,latest_value,error
 2026-12-31 20:33:11,partial,fx_reserves,ok,202,2026-10-01,713.9649,
 2026-12-31 20:33:11,partial,gdp_growth,failed,58,2026-07-01,7.9208,KeyError: 'indicator'
 2026-12-31 20:33:11,partial,current_account,failed,61,2026-04-01,-0.4523,"RuntimeError: MOSPI GDP download failed, cannot compute CA % of GDP"
+2027-01-01 20:52:48,partial,fx_inr_usd,ok,4246,2026-12-24,92.84,
+2027-01-01 20:52:48,partial,reer,failed,203,2026-11-01,93.76,RuntimeError: Download failed after 3 tries: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN (503 Server Error: Service Unavailable for url: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/M.R.B.IN?format=csv&startPeriod=2010-01)
+2027-01-01 20:52:48,partial,policy_rate,failed,4592,2026-10-19,5.5,RuntimeError: Download failed after 3 tries: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN (503 Server Error: Service Unavailable for url: https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.IN?format=csv&startPeriod=2010-01-01)
+2027-01-01 20:52:48,partial,cpi_inflation,ok,153,2026-11-01,6.17,
+2027-01-01 20:52:48,partial,rate_gap,ok,180,2026-11-01,2.31,
+2027-01-01 20:52:48,partial,fx_reserves,ok,202,2026-10-01,713.9649,
+2027-01-01 20:52:48,partial,gdp_growth,failed,58,2026-07-01,7.9208,KeyError: 'indicator'
+2027-01-01 20:52:48,partial,current_account,failed,61,2026-04-01,-0.4523,"RuntimeError: MOSPI GDP download failed, cannot compute CA % of GDP"
